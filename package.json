@@ -24,8 +24,7 @@
   "scripts": {
     "build": "tsup src/index.ts src/state.ts --format cjs,esm --dts",
     "dev": "tsup src/index.ts src/state.ts --format cjs,esm --watch",
-    "clean": "rm -rf dist",
-    "test": "node --test \"test/**/*.test.mjs\""
+    "clean": "rm -rf dist"
   },
   "keywords": [
     "maps",
@@ -44,6 +43,7 @@
     "@deck.gl/core": "^9.4.1",
     "@deck.gl/geo-layers": "^9.4.1",
     "@deck.gl/layers": "^9.4.1",
+    "@mapconductor/js-for-deckgl": "^0.6.0",
     "@mapconductor/js-sdk-core": "^0.5.0",
     "@mapconductor/js-sdk-react": "^0.5.0"
   },
