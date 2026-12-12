@@ -27,9 +27,12 @@ import {
   type OverlayCollector,
   markerIconExtentPx,
 } from '@mapconductor/js-sdk-core';
-import type { DeckGLControllerOptions } from './DeckGLMap';
-import { DeckGLProvider, type DeckGLConfig } from './DeckGLProvider';
-import type { DeckGLMapViewController } from './DeckGLMapViewController';
+import {
+  DeckGLProvider,
+  type DeckGLConfig,
+  type DeckGLControllerOptions,
+  type DeckGLMapViewController,
+} from '@mapconductor/js-for-deckgl';
 import type { DeckGLMapViewStateInterface } from './DeckGLMapViewState';
 
 export interface DeckGLMapViewProps extends MapViewBaseProps<DeckGLMapViewStateInterface> {
