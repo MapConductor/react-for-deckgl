@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useObservedMapViewState } from '@mapconductor/js-sdk-react/internal';
 import {
   DeckGLMapViewState,
   type DeckGLMapViewStateInterface,
@@ -14,5 +15,6 @@ export function useDeckGLMapViewState(
   params: DeckGLMapViewStateParams = {},
 ): DeckGLMapViewStateInterface {
   const [state] = useState(() => new DeckGLMapViewState(params));
+  useObservedMapViewState(state);
   return state;
 }
