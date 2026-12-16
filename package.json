@@ -1,6 +1,6 @@
 {
   "name": "@mapconductor/react-for-deckgl",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "deck.gl provider for MapConductor React SDK",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -45,7 +45,7 @@
     "@deck.gl/layers": "^9.4.1",
     "@mapconductor/js-for-deckgl": "^0.6.0",
     "@mapconductor/js-sdk-core": "^0.5.0",
-    "@mapconductor/js-sdk-react": "^0.5.0"
+    "@mapconductor/js-sdk-react": "^0.6.0"
   },
   "devDependencies": {
     "react": "^19.3.1",
