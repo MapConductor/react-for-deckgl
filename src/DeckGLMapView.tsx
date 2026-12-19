@@ -24,8 +24,8 @@ import {
   type MapCameraPosition,
   type MapViewBaseProps,
   type MarkerAnimationOverlayEntry,
-  type OverlayCollector,
   markerIconExtentPx,
+  MapViewBinder,
 } from '@mapconductor/js-sdk-core';
 import {
   DeckGLProvider,
@@ -171,45 +171,18 @@ export function DeckGLMapView({
         onMapLoadedRef.current?.(state);
       });
 
-      const registry = scope.buildRegistry();
-      for (const overlay of registry.getAll()) {
-        bridgeUnsubs.current.push(overlay.subscribe(data => {
-          overlay.render(data, ctrl).catch(console.error);
-        }));
-      }
+      // The wiring every provider view shares (js-sdk-core MapViewBinder,
+      // android-sdk-core's MapViewBinder): overlay rendering, in-place updates, marker animations.
+      const binder = new MapViewBinder(scope);
+      binder.bindOverlays(ctrl, { onMarkerUpdated: () => setCameraTick(tick => tick + 1) });
+      bridgeUnsubs.current.push(() => binder.unbindOverlays());
 
       bridgeUnsubs.current.push(scope.bubbleCollector.subscribe(entries => {
         setBubbleEntries(Array.from(entries.values()));
       }));
 
-      ctrl.setMarkerAnimationOverlayHost(scope.markerAnimationStore.start);
-      bridgeUnsubs.current.push(() => ctrl.setMarkerAnimationOverlayHost(null));
       bridgeUnsubs.current.push(scope.markerAnimationStore.subscribe(setAnimationEntries));
 
-      const capable = ctrl as unknown as Record<string, (state: never) => unknown>;
-      const setupUpdateHandler = <S extends { id: string }>(
-        collector: OverlayCollector<S>,
-        hasMethod: string,
-        updateMethod: string,
-        onUpdated?: () => void,
-      ) => {
-        collector.setUpdateHandler(nextState => {
-          if ((capable[hasMethod] as (value: S) => boolean)?.(nextState)) {
-            void (capable[updateMethod] as (value: S) => Promise<void>)?.(nextState);
-            onUpdated?.();
-          }
-        });
-        bridgeUnsubs.current.push(() => collector.setUpdateHandler(null));
-      };
-
-      setupUpdateHandler(scope.markerCollector, 'hasMarker', 'updateMarker', () => {
-        setCameraTick(tick => tick + 1);
-      });
-      setupUpdateHandler(scope.circleCollector, 'hasCircle', 'updateCircle');
-      setupUpdateHandler(scope.polylineCollector, 'hasPolyline', 'updatePolyline');
-      setupUpdateHandler(scope.polygonCollector, 'hasPolygon', 'updatePolygon');
-      setupUpdateHandler(scope.groundImageCollector, 'hasGroundImage', 'updateGroundImage');
-      setupUpdateHandler(scope.rasterLayerCollector, 'hasRasterLayer', 'updateRasterLayer');
       setIsReady(true);
     }).catch((reason: unknown) => {
       if (cancelled) return;
