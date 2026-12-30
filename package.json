@@ -40,9 +40,9 @@
     "react": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
-    "@deck.gl/core": "^9.4.1",
-    "@deck.gl/geo-layers": "^9.4.1",
-    "@deck.gl/layers": "^9.4.1",
+    "@deck.gl/core": "^9.4.3",
+    "@deck.gl/geo-layers": "^9.4.3",
+    "@deck.gl/layers": "^9.4.3",
     "@mapconductor/js-for-deckgl": "^0.6.0",
     "@mapconductor/js-sdk-core": "^0.5.0",
     "@mapconductor/js-sdk-react": "^0.6.0"
