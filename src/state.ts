@@ -11,7 +11,8 @@
 // 実際に deck.gl の地図を出すときだけ読み込むこと。
 //
 // `react-for-maplibre/src/state.ts` と同じ役割（あちらは Metro/Hermes 対策）。
-export { DeckGLDesign, type DeckGLMapDesignType, type DeckGLDesignParams } from './DeckGLDesign';
+// デザインと状態は `@mapconductor/js-for-deckgl/state` から取る。あちらも同じ理由で deck.gl を読み込まない。
+export { DeckGLDesign, type DeckGLMapDesignType, type DeckGLDesignParams } from '@mapconductor/js-for-deckgl/state';
 export {
   DeckGLMapViewState,
   useDeckGLMapViewState,

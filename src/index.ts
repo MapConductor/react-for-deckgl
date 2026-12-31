@@ -1,15 +1,24 @@
-export { DeckGLDesign } from './DeckGLDesign';
-export type { DeckGLMapDesignType, DeckGLDesignParams } from './DeckGLDesign';
+// The map logic (provider, controller, the deck.gl map, designs, view state)
+// is @mapconductor/js-for-deckgl, shared with vue-for-deckgl. This package
+// adds the React map view and the useDeckGLMapViewState hook.
+export {
+  DeckGLDesign,
+  DeckGLMapViewController,
+  DeckGLMapViewHolder,
+  DeckGLProvider,
+  DeckGLMap,
+} from '@mapconductor/js-for-deckgl';
+export type {
+  DeckGLMapDesignType,
+  DeckGLDesignParams,
+  DeckGLConfig,
+  DeckGLControllerOptions,
+  DeckGLViewState,
+} from '@mapconductor/js-for-deckgl';
 export { DeckGLMapView } from './DeckGLMapView';
 export type { DeckGLMapViewProps } from './DeckGLMapView';
-export { DeckGLMapViewController } from './DeckGLMapViewController';
-export { DeckGLMapViewHolder } from './DeckGLMapViewHolder';
 export { DeckGLMapViewState, useDeckGLMapViewState } from './DeckGLMapViewState';
 export type {
   DeckGLMapViewStateInterface,
   DeckGLMapViewStateParams,
 } from './DeckGLMapViewState';
-export { DeckGLProvider } from './DeckGLProvider';
-export type { DeckGLConfig } from './DeckGLProvider';
-export { DeckGLMap } from './DeckGLMap';
-export type { DeckGLControllerOptions, DeckGLViewState } from './DeckGLMap';
